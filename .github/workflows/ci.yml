@@ -1,0 +1,36 @@
+name: CI — Pipeline Tests & Quality Check
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  test-and-validate:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.11", "3.12"]
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Verify Python syntax across all modules
+        run: |
+          python -m compileall -q src dags tests
+
+      - name: Run unit tests
+        run: |
+          python -m unittest discover -s tests -v
+
+      - name: Run local end-to-end Medallion demo & DQ Gate
+        run: |
+          python src/local_runner.py --input data/sample/companies_house_sample.csv
+          python -c "import json; r = json.load(open('data/reports/data_quality_report.json')); assert r['status'] == 'PASSED'; print('DQ Gate:', r['status'], r['metrics']['valid_rate'])"
