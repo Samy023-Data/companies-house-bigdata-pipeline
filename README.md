@@ -1,5 +1,27 @@
 # Pipeline Big Data Medallion & Streaming — Registre d'Entreprises (PySpark, MySQL, Kafka, Airflow)
 
+<!-- PORTFOLIO-HIGHLIGHTS:START -->
+[![CI](https://github.com/Samy023-Data/companies-house-bigdata-pipeline/actions/workflows/ci.yml/badge.svg)](https://github.com/Samy023-Data/companies-house-bigdata-pipeline/actions/workflows/ci.yml) ![Python](https://img.shields.io/badge/Python-3.10+-3776AB?logo=python&logoColor=white) ![PySpark](https://img.shields.io/badge/PySpark-3.5-E25A1C?logo=apachespark&logoColor=white) ![Kafka](https://img.shields.io/badge/Apache%20Kafka-Streaming-231F20?logo=apachekafka&logoColor=white) ![Airflow](https://img.shields.io/badge/Airflow-Orchestration-017CEE?logo=apacheairflow&logoColor=white) ![Docker](https://img.shields.io/badge/Docker-Compose-2496ED?logo=docker&logoColor=white)
+
+## Chiffres clés (exécution vérifiée sur extrait UK Companies House)
+
+| Indicateur | Valeur mesurée |
+|---|---|
+| **Volume ingéré (Bronze)** | **1 000 entreprises** × **55 colonnes** (UK Companies House) |
+| **Taux de conformité Data Quality (Silver)** | **99,2 %** (`992` valides / `8` en quarantaine : `7` numéros invalides, `1` statut invalide) |
+| **Entrepôt en étoile (Gold)** | **5 tables** (`dim_company`: 992 · `dim_address`: 992 · `dim_sic_codes`: 1 275 · `dim_previous_names`: 250 · `fact_company_filings`: 992) |
+| **Entreprises actives (Gold)** | **83,2 %** (`825` Active · `113` Liquidation · `53` Proposal to Strike off · `1` Voluntary Arrangement) |
+| **Forme juridique dominante** | **Private Limited Company** (**84,4 %**) |
+| **Premier pôle géographique UK** | **London** (**212** entreprises au total · **179** actives), pic d'incorporations en **2023** (**96** créations) |
+
+## Aperçu visuel (Qualité Medallion & Analytics Gold)
+
+![Contrôle qualité Medallion et profil des entreprises](images/medallion_quality_overview.png)
+
+![Dynamique des créations et concentration géographique UK](images/gold_analytics_uk.png)
+<!-- PORTFOLIO-HIGHLIGHTS:END -->
+
+
 Architecture Data Engineering **100 % open-source** conçue pour collecter, nettoyer, contrôler et modéliser en entrepôt décisionnel des données massives d'entreprises (cas d'usage : **intelligence économique, conformité KYC et transparence commerciale**).
 
 > **Contexte & Données :** Ce projet est issu d'une refonte d'architecture Data Engineering visant à remplacer des outils propriétaires coûteux par une stack distribuée open-source (*PySpark, Apache Kafka, Apache Airflow, MySQL, Docker*). Afin de garantir une **confidentialité totale**, l'ensemble du dépôt s'appuie exclusivement sur un extrait du registre public britannique **UK Companies House** (*Open Government Licence v3.0*).
