@@ -55,15 +55,19 @@ Concevoir, implémenter et **prouver par un POC fonctionnel** qu'une architectur
 
 ![Remplissage incrémental des tables Gold par micro-batches](images/incremental_microbatches_gold.png)
 
-> **Ce que ce graphique prouve :** L'architecture absorbe le registre par micro-batches successifs (`5 × 200` lignes) sans dupliquer les clés ni saturer la mémoire — les 5 tables du schéma en étoile se remplissent en continu (`1 275` codes SIC, `992` entités, `250` anciens noms) à un débit de **4 200 à 9 800 lignes/s**, tout en isolant automatiquement les **8 anomalies** en quarantaine. **Conclusion :** Le POC valide qu'une ingestion incrémentale automatisée (Kafka + Spark + Airflow) remplace avantageusement un chargement monolithique lent.
+> L'architecture absorbe le registre par micro-batches successifs (`5 × 200` lignes) sans dupliquer les clés ni saturer la mémoire — les 5 tables du schéma en étoile se remplissent en continu (`1 275` codes SIC, `992` entités, `250` anciens noms) à un débit de **4 200 à 9 800 lignes/s**, tout en isolant automatiquement les **8 anomalies** en quarantaine. **Conclusion :** Le POC valide qu'une ingestion incrémentale automatisée (Kafka + Spark + Airflow) remplace avantageusement un chargement monolithique lent.
+
+<br/>
 
 ![Contrôle qualité Medallion et profil des entreprises](images/medallion_quality_overview.png)
 
-> **Ce que ce graphique prouve :** Après nettoyage Silver et quarantaine des 8 lignes mal délimitées, la table Gold `dim_company` est totalement débarrassée des statuts corrompus présents dans le CSV brut. **Conclusion :** Les équipes KYC obtiennent une lecture fiable du risque — **83,2 %** d'entités actives, mais **16,7 %** déjà en liquidation ou en procédure de radiation (*Proposal to Strike off*), signal d'alerte prioritaire en due diligence.
+> Après nettoyage Silver et quarantaine des 8 lignes mal délimitées, la table Gold `dim_company` est totalement débarrassée des statuts corrompus présents dans le CSV brut. **Conclusion :** Les équipes KYC obtiennent une lecture fiable du risque — **83,2 %** d'entités actives, mais **16,7 %** déjà en liquidation ou en procédure de radiation (*Proposal to Strike off*), signal d'alerte prioritaire en due diligence.
+
+<br/>
 
 ![Dynamique des créations et concentration géographique UK](images/gold_analytics_uk.png)
 
-> **Ce que ce graphique prouve :** Les dates UK (`dd/MM/yyyy`) converties en ISO et les adresses normalisées rendent l'entrepôt Gold immédiatement requêtable en BI (Power BI / Streamlit) sans retraitement manuel. **Conclusion :** On repère en un coup d'œil l'accélération récente des créations (pic en **2023**) et la concentration sur **London** (**212** entités), prouvant que le pipeline délivre une donnée directement exploitable par le métier.
+> Les dates UK (`dd/MM/yyyy`) converties en ISO et les adresses normalisées rendent l'entrepôt Gold immédiatement requêtable en BI (Power BI / Streamlit) sans retraitement manuel. **Conclusion :** On repère en un coup d'œil l'accélération récente des créations (pic en **2023**) et la concentration sur **London** (**212** entités), prouvant que le pipeline délivre une donnée directement exploitable par le métier.
 
 ---
 
