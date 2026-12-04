@@ -24,7 +24,7 @@ jobs:
 
       - name: Verify Python syntax across all modules
         run: |
-          python -m compileall -q src dags tests
+          python -m compileall -q src dags api app tests
 
       - name: Run unit tests
         run: |

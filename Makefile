@@ -1,7 +1,13 @@
-.PHONY: demo-local test up down etl-silver etl-dq etl-gold stream-produce stream-consume
+.PHONY: demo-local cockpit api test up down etl-silver etl-dq etl-gold stream-produce stream-consume
 
 demo-local:
 	python3 src/local_runner.py --input data/sample/companies_house_sample.csv
+
+cockpit:
+	streamlit run app/streamlit_app.py
+
+api:
+	uvicorn api.main:app --reload --port 8000
 
 test:
 	python3 -m unittest discover -s tests -v
